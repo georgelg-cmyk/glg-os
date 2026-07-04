@@ -134,7 +134,7 @@ const DEFAULT_GOALS = [
 let state = { days: {}, goals: DEFAULT_GOALS };
 try {
   const raw = localStorage.getItem(STORE_KEY);
-  if (raw) { const d = JSON.parse(raw); if (d.days) state.days = d.days; if (d.goals) state.goals = d.goals; }
+  if (raw) { const d = JSON.parse(raw); if (d.days) state.days = d.days; if (d.goals) state.goals = d.goals; if (d.invest) state.invest = d.invest; }
 } catch(e) {}
 const persist = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {} };
 
@@ -329,11 +329,15 @@ function render() {
   view.innerHTML = tab==="today" ? renderToday()
     : tab==="week" ? renderWeek()
     : tab==="streaks" ? renderStreaks()
+    : tab==="invest" ? renderScreener()
     : renderGoals();
   document.getElementById("tabbar").innerHTML = [
-    ["today","Today","▦"],["week","Week","▥"],["streaks","Streaks","⚡"],["goals","Goals","◎"]
+    ["today","Today","▦"],["week","Week","▥"],["streaks","Streaks","⚡"],["invest","Invest","▲"],["goals","Goals","◎"]
   ].map(([k,l,i]) => `<button class="tabbtn ${tab===k?"active":""}" onclick="setTab('${k}')"><span class="ico">${i}</span>${l}</button>`).join("");
 }
+</script>
+<script src="screener.js"></script>
+<script>
 render();
 
 /* Offline support */
