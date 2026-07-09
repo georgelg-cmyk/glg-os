@@ -1,5 +1,5 @@
-const CACHE = "lifeos-v2";
-const ASSETS = ["./", "index.html", "screener.js", "manifest.json", "icon-180.png", "icon-512.png"];
+const CACHE = "lifeos-v3";
+const ASSETS = ["./", "index.html", "screener.js", "fund.js", "manifest.json", "icon-180.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
   self.skipWaiting();

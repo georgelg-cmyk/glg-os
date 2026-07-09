@@ -330,13 +330,15 @@ function render() {
     : tab==="week" ? renderWeek()
     : tab==="streaks" ? renderStreaks()
     : tab==="invest" ? renderScreener()
+    : tab==="fund" ? renderFund()
     : renderGoals();
   document.getElementById("tabbar").innerHTML = [
-    ["today","Today","▦"],["week","Week","▥"],["streaks","Streaks","⚡"],["invest","Invest","▲"],["goals","Goals","◎"]
+    ["today","Today","▦"],["week","Week","▥"],["streaks","Streaks","⚡"],["invest","Invest","▲"],["fund","Fund","◆"],["goals","Goals","◎"]
   ].map(([k,l,i]) => `<button class="tabbtn ${tab===k?"active":""}" onclick="setTab('${k}')"><span class="ico">${i}</span>${l}</button>`).join("");
 }
 </script>
 <script src="screener.js"></script>
+<script src="fund.js"></script>
 <script>
 render();
 
